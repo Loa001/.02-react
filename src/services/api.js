@@ -93,4 +93,7 @@ export const api = {
     registrarAsistencia: (id, registros) =>
       solicitar(`/entrenamientos/${id}/asistencia`, { metodo: 'PUT', datos: { registros } }),
   },
+  estadisticas: {
+    resumen: (filtros) => solicitar(`/estadisticas${aConsulta(filtros)}`),
+  },
 }
