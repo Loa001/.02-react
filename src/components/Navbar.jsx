@@ -24,6 +24,7 @@ function Navbar() {
               <NavLink to="/jugadores">Jugadores</NavLink>
               <NavLink to="/equipos">Equipos</NavLink>
               <NavLink to="/entrenamientos">Entrenamientos</NavLink>
+              <NavLink to="/reportes">Reportes</NavLink>
               <button type="button" className="btn btn-outline" onClick={salir}>Salir</button>
             </>
           ) : (

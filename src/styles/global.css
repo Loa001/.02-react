@@ -897,3 +897,62 @@ h1, h2, h3 {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+/* Reportes */
+.navbar-links {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.pestanas {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.pestana {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  padding: 10px 16px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pestana:hover {
+  color: var(--text);
+}
+
+.pestana.activa {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+}
+
+.filtros-reporte {
+  align-items: flex-end;
+  margin-bottom: 16px;
+}
+
+.filtro-fecha {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.exportar {
+  margin-left: auto;
+}
+
+.resumen-reporte {
+  margin-bottom: 12px;
+}
+
+.resumen-reporte strong {
+  color: var(--gold-light);
+}
