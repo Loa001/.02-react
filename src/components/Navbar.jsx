@@ -21,6 +21,8 @@ function Navbar() {
           {sesionActiva ? (
             <>
               <NavLink to="/dashboard">Mi panel</NavLink>
+              <NavLink to="/jugadores">Jugadores</NavLink>
+              <NavLink to="/equipos">Equipos</NavLink>
               <button type="button" className="btn btn-outline" onClick={salir}>Salir</button>
             </>
           ) : (

@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom'
 import { usePlayer } from '../context/PlayerContext.js'
+import RangoRiot from '../components/RangoRiot.jsx'
 
 const MODULOS = [
-  { titulo: 'Mi equipo', descripcion: 'Crea tu equipo e invita a tus compañeros.' },
+  { titulo: 'Mi equipo', descripcion: 'Crea tu equipo y asigna a cada jugador su posición.', ruta: '/equipos' },
   { titulo: 'Disponibilidad', descripcion: 'Marca los horarios en los que puedes entrenar.' },
   { titulo: 'Entrenamientos', descripcion: 'Programa sesiones y confirma tu asistencia.' },
 ]
@@ -40,18 +41,27 @@ function Dashboard() {
             <div><dt>Posición</dt><dd>{jugador.posicion}</dd></div>
             <div><dt>Servidor</dt><dd>{jugador.servidor}</dd></div>
           </dl>
-            <p className="note">Datos guardados en la base de datos de RiftSchedule.
-           </p>
+          <p className="note">Datos guardados en la base de datos de RiftSchedule.</p>
+
+          <RangoRiot jugadorId={jugador.id} />
         </div>
 
         <div className="modules">
-          {MODULOS.map((modulo) => (
-            <div key={modulo.titulo} className="card module-card">
-              <span className="tag-soon">Próximamente</span>
-              <h3>{modulo.titulo}</h3>
-              <p className="muted">{modulo.descripcion}</p>
-            </div>
-          ))}
+          {MODULOS.map((modulo) =>
+            modulo.ruta ? (
+              <Link key={modulo.titulo} to={modulo.ruta} className="card module-card module-activo">
+                <span className="tag-activo">Disponible</span>
+                <h3>{modulo.titulo}</h3>
+                <p className="muted">{modulo.descripcion}</p>
+              </Link>
+            ) : (
+              <div key={modulo.titulo} className="card module-card">
+                <span className="tag-soon">Próximamente</span>
+                <h3>{modulo.titulo}</h3>
+                <p className="muted">{modulo.descripcion}</p>
+              </div>
+            )
+          )}
         </div>
       </div>
     </section>

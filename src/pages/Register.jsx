@@ -1,31 +1,11 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { usePlayer } from '../context/PlayerContext.js'
-import { esRiotIdValido } from '../utils/validaciones.js'
+import { POSICIONES, SERVIDORES, validarJugador } from '../utils/validaciones.js'
 
-const POSICIONES = ['Top', 'Jungla', 'Mid', 'ADC', 'Support']
-const SERVIDORES = ['LAN', 'LAS']
+
 const FORMULARIO_VACIO = { nombre: '', riotId: '', posicion: '', servidor: '' }
 
-function validar(datos) {
-  const errores = {}
-  const nombre = datos.nombre.trim()
-
-  if (nombre.length < 3 || nombre.length > 30) {
-    errores.nombre = 'El nombre debe tener entre 3 y 30 caracteres.'
-  }
-  if (!esRiotIdValido(datos.riotId)) {
-    errores.riotId = 'Usa el formato Nombre#TAG, por ejemplo Kairo#LAN1.'
-  }
-  if (!datos.posicion) {
-    errores.posicion = 'Selecciona tu posición principal.'
-  }
-  if (!datos.servidor) {
-    errores.servidor = 'Selecciona tu servidor.'
-  }
-
-  return errores
-}
 
 function Register() {
   const { registrarJugador } = usePlayer()
@@ -44,7 +24,7 @@ function Register() {
     evento.preventDefault()
     setErrorGeneral('')
 
-    const nuevosErrores = validar(datos)
+    const nuevosErrores = validarJugador(datos)
     setErrores(nuevosErrores)
     if (Object.keys(nuevosErrores).length > 0) return
 

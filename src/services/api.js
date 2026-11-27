@@ -40,6 +40,7 @@ export const api = {
     actualizar: (id, datos) => solicitar(`/jugadores/${id}`, { metodo: 'PUT', datos }),
     eliminar: (id) => solicitar(`/jugadores/${id}`, { metodo: 'DELETE' }),
     iniciarSesion: (riotId) => solicitar('/jugadores/sesion', { metodo: 'POST', datos: { riotId } }),
+    rango: (id) => solicitar(`/jugadores/${id}/rango`),
   },
   equipos: {
     listar: () => solicitar('/equipos'),

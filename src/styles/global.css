@@ -342,3 +342,185 @@ h1, h2, h3 {
   cursor: not-allowed;
   transform: none;
 }
+/* Tabla de gestión */
+.table-wrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.table th,
+.table td {
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table th {
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.table input,
+.table select {
+  width: 100%;
+  min-width: 110px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--text);
+  padding: 8px 10px;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.table .error {
+  display: block;
+  margin-top: 4px;
+  color: var(--error);
+  font-size: 12px;
+}
+
+.fila-edicion {
+  background: rgba(46, 139, 255, 0.06);
+}
+
+.acciones {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+.btn-danger {
+  background: transparent;
+  border-color: var(--error);
+  color: var(--error);
+}
+
+.tag-tu {
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(212, 175, 90, 0.15);
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* Equipos */
+.equipos-layout {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.equipos-layout h3 {
+  margin-bottom: 16px;
+}
+
+.etiqueta {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  color: var(--cyan);
+  font-size: 0.8em;
+  font-weight: 700;
+}
+
+.volver {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Plantilla del equipo */
+.slots {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.slot {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+}
+
+.slot-vacio {
+  border-style: dashed;
+}
+
+.slot-pos {
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.slot select {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--text);
+  padding: 8px;
+  font-family: inherit;
+}
+
+/* Módulo activo del panel */
+.module-activo {
+  color: inherit;
+  text-decoration: none;
+  border-color: var(--gold);
+}
+
+.tag-activo {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(61, 214, 140, 0.15);
+  color: var(--ok);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+@media (max-width: 960px) {
+  .equipos-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .slots {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Ajuste: que los campos no se salgan de su columna */
+.field-row > .field {
+  min-width: 0;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}

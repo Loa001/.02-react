@@ -4,6 +4,9 @@ import Home from './pages/Home.jsx'
 import Login from './pages/Login.jsx'
 import Register from './pages/Register.jsx'
 import Dashboard from './pages/Dashboard.jsx'
+import Jugadores from './pages/Jugadores.jsx'
+import Equipos from './pages/Equipos.jsx'
+import EquipoDetalle from './pages/EquipoDetalle.jsx'
 import NotFound from './pages/NotFound.jsx'
 
 function App() {
@@ -16,6 +19,9 @@ function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/registro" element={<Register />} />
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/jugadores" element={<Jugadores />} />
+          <Route path="/equipos" element={<Equipos />} />
+          <Route path="/equipos/:id" element={<EquipoDetalle />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
