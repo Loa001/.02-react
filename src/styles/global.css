@@ -617,3 +617,155 @@ h1, h2, h3 {
     animation-duration: 2.4s;
   }
 }
+
+/* Entrenamientos */
+.field textarea {
+  width: 100%;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 12px 14px;
+  font-size: 15px;
+  font-family: inherit;
+  resize: vertical;
+}
+
+.field textarea:focus {
+  outline: none;
+  border-color: var(--blue);
+}
+
+.field input[type='datetime-local'] {
+  color-scheme: dark;
+}
+
+.encabezado-lista {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.filtros {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filtros select,
+.filtros input {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--text);
+  padding: 8px 10px;
+  font-family: inherit;
+  font-size: 14px;
+  color-scheme: dark;
+}
+
+.estado-tag,
+.respuesta-tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.estado-programado,
+.respuesta-pendiente {
+  background: rgba(46, 139, 255, 0.15);
+  color: var(--cyan);
+}
+
+.estado-realizado,
+.respuesta-confirmado {
+  background: rgba(61, 214, 140, 0.15);
+  color: var(--ok);
+}
+
+.estado-cancelado,
+.respuesta-rechazado {
+  background: rgba(255, 93, 108, 0.15);
+  color: var(--error);
+}
+
+/* Detalle del entrenamiento */
+.detalle-encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.detalle-notas {
+  margin-top: 8px;
+  color: var(--text);
+}
+
+.resumen {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.resumen-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px;
+}
+
+.resumen-item span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.resumen-item strong {
+  font-size: 28px;
+  color: var(--gold-light);
+}
+
+.mi-respuesta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  border-color: var(--gold);
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--gold);
+}
+
+.pie-tabla {
+  margin-top: 16px;
+}
+
+@media (max-width: 760px) {
+  .resumen {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .detalle-encabezado {
+    flex-direction: column;
+  }
+}

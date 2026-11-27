@@ -23,6 +23,7 @@ function Navbar() {
               <NavLink to="/dashboard">Mi panel</NavLink>
               <NavLink to="/jugadores">Jugadores</NavLink>
               <NavLink to="/equipos">Equipos</NavLink>
+              <NavLink to="/entrenamientos">Entrenamientos</NavLink>
               <button type="button" className="btn btn-outline" onClick={salir}>Salir</button>
             </>
           ) : (

@@ -7,6 +7,8 @@ import Dashboard from './pages/Dashboard.jsx'
 import Jugadores from './pages/Jugadores.jsx'
 import Equipos from './pages/Equipos.jsx'
 import EquipoDetalle from './pages/EquipoDetalle.jsx'
+import Entrenamientos from './pages/Entrenamientos.jsx'
+import EntrenamientoDetalle from './pages/EntrenamientoDetalle.jsx'
 import NotFound from './pages/NotFound.jsx'
 
 function App() {
@@ -22,6 +24,8 @@ function App() {
           <Route path="/jugadores" element={<Jugadores />} />
           <Route path="/equipos" element={<Equipos />} />
           <Route path="/equipos/:id" element={<EquipoDetalle />} />
+          <Route path="/entrenamientos" element={<Entrenamientos />} />
+          <Route path="/entrenamientos/:id" element={<EntrenamientoDetalle />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

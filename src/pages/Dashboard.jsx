@@ -5,8 +5,7 @@ import RangoRiot from '../components/RangoRiot.jsx'
 const MODULOS = [
   { titulo: 'Mi equipo', descripcion: 'Crea tu equipo y asigna a cada jugador su posición.', ruta: '/equipos' },
   { titulo: 'Disponibilidad', descripcion: 'Marca los horarios en los que puedes entrenar.' },
-  { titulo: 'Entrenamientos', descripcion: 'Programa sesiones y confirma tu asistencia.' },
-]
+  { titulo: 'Entrenamientos', descripcion: 'Programa sesiones y confirma tu asistencia.', ruta: '/entrenamientos' },]
 
 function Dashboard() {
   const { jugador, sesionActiva } = usePlayer()
