@@ -1,16 +1,81 @@
-# React + Vite
+# RiftSchedule — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicación web de **RiftSchedule** para organizar equipos amateur de League of Legends.
 
-Currently, two official plugins are available:
+> Proyecto final del curso **JavaScript Avanzado** — Universidad Tecnológica del Perú (UTP)
+> Alumno: **Fernando Loa** (U23245875) · Docente: **Iván Robles Fernández**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Backend del proyecto: repositorio `riftschedule-api` (Node.js + Express + PostgreSQL).
 
-## React Compiler
+## Tecnologías
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **React 19** con componentes funcionales y hooks (`useState`, `useEffect`)
+- **Vite** como herramienta de desarrollo y compilación
+- **React Router 7** para la navegación (rutas con parámetros como `/equipos/:id`)
+- **Context API** para compartir la sesión del jugador
+- **Fetch API** centralizada en `src/services/api.js`
 
-## Expanding the ESLint configuration
+## Funcionalidades (Sprint 2)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Registro de jugadores con validaciones (Riot ID `Nombre#TAG`, posición, servidor).
+- Acceso de prueba por Riot ID verificado en la base de datos.
+- Gestión de jugadores: listar, editar y eliminar.
+- Gestión de equipos: crear, editar y eliminar.
+- Plantilla del equipo: asignar y quitar jugadores por posición.
+- Rango real del jugador obtenido de la API de Riot Games (a través del backend).
+
+## Estructura
+
+```
+src/
+├── components/   → Navbar, RangoRiot
+├── context/      → PlayerContext y PlayerProvider (sesión del jugador)
+├── pages/        → Home, Login, Register, Dashboard, Jugadores, Equipos, EquipoDetalle, NotFound
+├── services/     → api.js (todas las peticiones al backend)
+├── styles/       → variables.css y global.css
+└── utils/        → validaciones.js (reglas compartidas por los formularios)
+```
+
+## Instalación
+
+Requiere que el backend `riftschedule-api` esté en ejecución.
+
+```bash
+git clone <url-del-repositorio>
+cd .02-react
+npm install
+cp .env.example .env
+npm run dev               # http://localhost:5173
+```
+
+## Variables de entorno
+
+| Variable | Descripción |
+|---|---|
+| `VITE_API_URL` | URL del backend (por defecto `http://localhost:3000`) |
+
+## Scripts
+
+| Comando | Acción |
+|---|---|
+| `npm run dev` | Servidor de desarrollo |
+| `npm run build` | Compilación para producción |
+| `npm run preview` | Vista previa de la compilación |
+| `npm run lint` | Revisión del código con ESLint |
+
+## Rutas
+
+| Ruta | Página |
+|---|---|
+| `/` | Inicio |
+| `/registro` | Registro de jugador |
+| `/login` | Inicio de sesión de prueba |
+| `/dashboard` | Panel del jugador con su rango de Riot |
+| `/jugadores` | Gestión de jugadores |
+| `/equipos` | Gestión de equipos |
+| `/equipos/:id` | Plantilla del equipo |
+
+## Próximo sprint
+
+- Autenticación con contraseña.
+- Disponibilidad horaria y sesiones de entrenamiento.
