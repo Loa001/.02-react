@@ -10,6 +10,8 @@ import EquipoDetalle from './pages/EquipoDetalle.jsx'
 import Entrenamientos from './pages/Entrenamientos.jsx'
 import EntrenamientoDetalle from './pages/EntrenamientoDetalle.jsx'
 import Reportes from './pages/Reportes.jsx'
+import Disponibilidad from './pages/Disponibilidad.jsx'
+import Coincidencias from './pages/Coincidencias.jsx'
 import NotFound from './pages/NotFound.jsx'
 
 function App() {
@@ -28,6 +30,8 @@ function App() {
           <Route path="/entrenamientos" element={<Entrenamientos />} />
           <Route path="/entrenamientos/:id" element={<EntrenamientoDetalle />} />
           <Route path="/reportes" element={<Reportes />} />
+          <Route path="/disponibilidad" element={<Disponibilidad />} />
+          <Route path="/coincidencias" element={<Coincidencias />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

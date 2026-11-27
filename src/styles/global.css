@@ -956,3 +956,81 @@ h1, h2, h3 {
 .resumen-reporte strong {
   color: var(--gold-light);
 }
+
+/* Disponibilidad y coincidencias */
+.instrucciones {
+  margin-bottom: 14px;
+}
+
+.grilla-wrap {
+  overflow-x: auto;
+}
+
+.grilla {
+  border-collapse: separate;
+  border-spacing: 3px;
+  margin: 0 auto;
+  user-select: none;
+}
+
+.grilla th {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 6px;
+}
+
+.grilla-hora {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.celda {
+  width: 56px;
+  height: 22px;
+  border-radius: 4px;
+  background: var(--panel-2);
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--bg);
+}
+
+.grilla-editar .celda {
+  cursor: pointer;
+}
+
+.grilla-editar .celda:hover {
+  outline: 1px solid var(--gold);
+}
+
+.celda-activa {
+  background: var(--gold);
+}
+
+.grilla-mapa .celda {
+  background: rgba(46, 139, 255, calc(0.12 + var(--intensidad) * 0.8));
+  color: var(--text);
+}
+
+.grilla-mapa .celda-todos {
+  background: var(--gold);
+  color: var(--bg);
+}
+
+.coincidencias-layout {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .coincidencias-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .celda {
+    width: 38px;
+  }
+}

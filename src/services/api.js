@@ -96,4 +96,10 @@ export const api = {
   estadisticas: {
     resumen: (filtros) => solicitar(`/estadisticas${aConsulta(filtros)}`),
   },
+    disponibilidad: {
+    obtener: (jugadorId) => solicitar(`/disponibilidad/jugadores/${jugadorId}`),
+    guardar: (jugadorId, franjas) =>
+      solicitar(`/disponibilidad/jugadores/${jugadorId}`, { metodo: 'PUT', datos: { franjas } }),
+    coincidencias: (equipoId) => solicitar(`/disponibilidad/equipos/${equipoId}/coincidencias`),
+  },
 }

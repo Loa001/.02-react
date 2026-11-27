@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { usePlayer } from '../context/PlayerContext.js'
 import { api } from '../services/api.js'
 import { useDatos } from '../hooks/useDatos.js'
@@ -15,13 +15,17 @@ const FILTROS_VACIOS = { equipoId: '', estado: '' }
 
 function Entrenamientos() {
   const { sesionActiva } = usePlayer()
+  const location = useLocation()
+  const sugerencia = location.state?.sugerencia
 
   const [filtros, setFiltros] = useState(FILTROS_VACIOS)
-  const [datos, setDatos] = useState(FORMULARIO_VACIO)
+  const [datos, setDatos] = useState({ ...FORMULARIO_VACIO, ...sugerencia })
   const [errores, setErrores] = useState({})
   const [guardando, setGuardando] = useState(false)
   const [error, setError] = useState('')
-  const [mensaje, setMensaje] = useState('')
+  const [mensaje, setMensaje] = useState(
+    sugerencia ? 'Se completó el formulario con el horario sugerido. Escribe un título y programa.' : ''
+  )
   const [porConfirmar, setPorConfirmar] = useState(null)
 
   const { datos: listaEquipos } = useDatos(

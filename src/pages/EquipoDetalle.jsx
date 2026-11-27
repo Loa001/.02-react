@@ -110,8 +110,9 @@ function EquipoDetalle() {
       <h2 className="dashboard-title">
         <span className="etiqueta">{equipo.etiqueta}</span> {equipo.nombre}
       </h2>
-      <p className="muted">
-        Región {equipo.region} · {equipo.integrantes.length} de 5 posiciones ocupadas
+       <p className="muted">
+        Región {equipo.region} · {equipo.integrantes.length} de 5 posiciones ocupadas ·{' '}
+        <Link to={`/coincidencias?equipo=${equipo.id}`}>Ver coincidencias de horario</Link>
       </p>
 
       {error && <div className="alert alert-error">{error}</div>}
