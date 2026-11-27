@@ -44,3 +44,31 @@ export function validarEquipo(datos) {
 
   return errores
 }
+
+export const DURACIONES = [30, 60, 90, 120, 180]
+
+export function validarEntrenamiento(datos) {
+  const errores = {}
+  const titulo = datos.titulo.trim()
+  const fecha = new Date(datos.fechaHora)
+
+  if (!datos.equipoId) {
+    errores.equipoId = 'Selecciona el equipo.'
+  }
+  if (titulo.length < 3 || titulo.length > 60) {
+    errores.titulo = 'El título debe tener entre 3 y 60 caracteres.'
+  }
+  if (!datos.fechaHora || Number.isNaN(fecha.getTime())) {
+    errores.fechaHora = 'Indica la fecha y la hora.'
+  } else if (fecha <= new Date()) {
+    errores.fechaHora = 'Elige una fecha y hora futuras.'
+  }
+  if (!DURACIONES.includes(Number(datos.duracionMinutos))) {
+    errores.duracionMinutos = 'Selecciona la duración.'
+  }
+  if (datos.notas.length > 200) {
+    errores.notas = 'Las notas no pueden superar los 200 caracteres.'
+  }
+
+  return errores
+}
