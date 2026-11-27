@@ -1,8 +1,12 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { usePlayer } from '../context/PlayerContext.js'
 import { api } from '../services/api.js'
 import { SERVIDORES, validarEquipo } from '../utils/validaciones.js'
+import { useDatos } from '../hooks/useDatos.js'
+import Cargando from '../components/estado/Cargando.jsx'
+import EstadoVacio from '../components/estado/EstadoVacio.jsx'
+import MensajeError from '../components/estado/MensajeError.jsx'
 
 const FORMULARIO_VACIO = { nombre: '', etiqueta: '', region: '' }
 
@@ -26,16 +30,6 @@ function Equipos() {
   const [editandoId, setEditandoId] = useState(null)
   const [guardando, setGuardando] = useState(false)
   const [porEliminar, setPorEliminar] = useState(null)
-
-  useEffect(() => {
-    if (!sesionActiva) return
-
-    api.equipos
-      .listar()
-      .then(setEquipos)
-      .catch((err) => setError(err.message))
-      .finally(() => setCargando(false))
-  }, [sesionActiva])
 
   function limpiarAvisos() {
     setError('')
