@@ -1,15 +1,26 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { usePlayer } from '../context/PlayerContext.js'
 import { api } from '../services/api.js'
 import { POSICIONES, SERVIDORES, validarJugador } from '../utils/validaciones.js'
+import { useDatos } from '../hooks/useDatos.js'
+import Cargando from '../components/estado/Cargando.jsx'
+import EstadoVacio from '../components/estado/EstadoVacio.jsx'
+import MensajeError from '../components/estado/MensajeError.jsx'
 
 function Jugadores() {
   const { jugador: sesion, sesionActiva, actualizarSesion, cerrarSesion } = usePlayer()
   const navigate = useNavigate()
 
-  const [jugadores, setJugadores] = useState([])
-  const [cargando, setCargando] = useState(true)
+  const {
+    datos: listaJugadores,
+    setDatos: setJugadores,
+    cargando,
+    error: errorCarga,
+    recargar,
+  } = useDatos(() => (sesionActiva ? api.jugadores.listar() : Promise.resolve([])), String(sesionActiva))
+  const jugadores = listaJugadores ?? []
+
   const [error, setError] = useState('')
   const [mensaje, setMensaje] = useState('')
 
@@ -17,17 +28,7 @@ function Jugadores() {
   const [datos, setDatos] = useState({})
   const [errores, setErrores] = useState({})
   const [guardando, setGuardando] = useState(false)
-  const [porEliminar, setPorEliminar] = useState(null)
-
-  useEffect(() => {
-    if (!sesionActiva) return
-
-    api.jugadores
-      .listar()
-      .then(setJugadores)
-      .catch((err) => setError(err.message))
-      .finally(() => setCargando(false))
-  }, [sesionActiva])
+  const [porEliminar, setPorEliminar] = useState(null)  
 
   function limpiarAvisos() {
     setError('')
@@ -128,9 +129,14 @@ function Jugadores() {
 
       <div className="card">
         {cargando ? (
-          <p className="muted">Cargando jugadores…</p>
+          <Cargando texto="Cargando jugadores…" />
+        ) : errorCarga ? (
+          <MensajeError error={errorCarga} onReintentar={recargar} />
         ) : jugadores.length === 0 ? (
-          <p className="muted">Todavía no hay jugadores registrados.</p>
+          <EstadoVacio
+            titulo="Todavía no hay jugadores"
+            descripcion="Cuando alguien se registre en RiftSchedule aparecerá en esta tabla."
+          />
         ) : (
           <div className="table-wrap">
             <table className="table">

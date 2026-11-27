@@ -1,10 +1,23 @@
 const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:3000'
+const TIEMPO_LIMITE_MS = 60000
+
+const MENSAJES_POR_ESTADO = {
+  0: 'No se pudo conectar con el servidor. Revisa tu conexión e inténtalo de nuevo.',
+  408: 'El servidor tardó demasiado en responder. Si estaba inactivo, espera unos segundos y vuelve a intentarlo.',
+  500: 'Ocurrió un error en el servidor. Inténtalo nuevamente en unos momentos.',
+}
 
 export class ApiError extends Error {
   constructor(mensaje, estado, errores = null) {
     super(mensaje)
     this.estado = estado
     this.errores = errores
+  }
+}
+
+function registrarError(metodo, ruta, detalle) {
+  if (import.meta.env.DEV) {
+    console.error(`[API] ${metodo} ${ruta}`, detalle)
   }
 }
 
@@ -16,9 +29,12 @@ async function solicitar(ruta, { metodo = 'GET', datos } = {}) {
       method: metodo,
       headers: datos ? { 'Content-Type': 'application/json' } : undefined,
       body: datos ? JSON.stringify(datos) : undefined,
+      signal: AbortSignal.timeout(TIEMPO_LIMITE_MS),
     })
-  } catch {
-    throw new ApiError('No se pudo conectar con el servidor. Verifica que la API esté en ejecución.', 0)
+  } catch (error) {
+    registrarError(metodo, ruta, error)
+    const estado = error.name === 'TimeoutError' ? 408 : 0
+    throw new ApiError(MENSAJES_POR_ESTADO[estado], estado)
   }
 
   if (respuesta.status === 204) return null
@@ -26,10 +42,24 @@ async function solicitar(ruta, { metodo = 'GET', datos } = {}) {
   const cuerpo = await respuesta.json().catch(() => null)
 
   if (!respuesta.ok) {
-    throw new ApiError(cuerpo?.mensaje ?? 'Ocurrió un error inesperado.', respuesta.status, cuerpo?.errores)
+    registrarError(metodo, ruta, { estado: respuesta.status, cuerpo })
+    const mensaje =
+      respuesta.status >= 500
+        ? MENSAJES_POR_ESTADO[500]
+        : cuerpo?.mensaje ?? 'Ocurrió un error inesperado.'
+    throw new ApiError(mensaje, respuesta.status, cuerpo?.errores ?? null)
   }
 
   return cuerpo
+}
+
+function aConsulta(filtros = {}) {
+  const parametros = new URLSearchParams()
+  for (const [clave, valor] of Object.entries(filtros)) {
+    if (valor !== '' && valor !== null && valor !== undefined) parametros.set(clave, valor)
+  }
+  const texto = parametros.toString()
+  return texto ? `?${texto}` : ''
 }
 
 export const api = {
@@ -51,5 +81,16 @@ export const api = {
     asignarJugador: (id, datos) => solicitar(`/equipos/${id}/integrantes`, { metodo: 'POST', datos }),
     quitarJugador: (id, jugadorId) =>
       solicitar(`/equipos/${id}/integrantes/${jugadorId}`, { metodo: 'DELETE' }),
+  },
+  entrenamientos: {
+    listar: (filtros) => solicitar(`/entrenamientos${aConsulta(filtros)}`),
+    obtener: (id) => solicitar(`/entrenamientos/${id}`),
+    programar: (datos) => solicitar('/entrenamientos', { metodo: 'POST', datos }),
+    actualizar: (id, datos) => solicitar(`/entrenamientos/${id}`, { metodo: 'PUT', datos }),
+    cancelar: (id) => solicitar(`/entrenamientos/${id}/cancelar`, { metodo: 'POST' }),
+    eliminar: (id) => solicitar(`/entrenamientos/${id}`, { metodo: 'DELETE' }),
+    responder: (id, datos) => solicitar(`/entrenamientos/${id}/respuesta`, { metodo: 'PUT', datos }),
+    registrarAsistencia: (id, registros) =>
+      solicitar(`/entrenamientos/${id}/asistencia`, { metodo: 'PUT', datos: { registros } }),
   },
 }

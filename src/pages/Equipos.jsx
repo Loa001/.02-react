@@ -9,8 +9,15 @@ const FORMULARIO_VACIO = { nombre: '', etiqueta: '', region: '' }
 function Equipos() {
   const { sesionActiva } = usePlayer()
 
-  const [equipos, setEquipos] = useState([])
-  const [cargando, setCargando] = useState(true)
+  const {
+    datos: listaEquipos,
+    setDatos: setEquipos,
+    cargando,
+    error: errorCarga,
+    recargar,
+  } = useDatos(() => (sesionActiva ? api.equipos.listar() : Promise.resolve([])), String(sesionActiva))
+  const equipos = listaEquipos ?? []
+
   const [error, setError] = useState('')
   const [mensaje, setMensaje] = useState('')
 
@@ -176,9 +183,14 @@ function Equipos() {
           <h3>Equipos registrados</h3>
 
           {cargando ? (
-            <p className="muted">Cargando equipos…</p>
+            <Cargando texto="Cargando equipos…" />
+          ) : errorCarga ? (
+            <MensajeError error={errorCarga} onReintentar={recargar} />
           ) : equipos.length === 0 ? (
-            <p className="muted">Todavía no hay equipos. Crea el primero con el formulario.</p>
+            <EstadoVacio
+              titulo="Todavía no hay equipos"
+              descripcion="Crea el primero con el formulario de la izquierda."
+            />
           ) : (
             <div className="table-wrap">
               <table className="table">
